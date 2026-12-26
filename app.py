@@ -51,6 +51,19 @@ st.markdown(
     "**Was nimmt er über diese Wege an?** Die Antwort ist ein einziger Zahlenwert, der Startwert, und er bestimmt mit, wie sehr sich die gelernte Politik "
     "überschätzt."
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/was-im-protokoll-fehlt-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Lagerroboter soll den Weg zum Ziel lernen, darf aber nicht selbst fahren. Er hat nur das Fahrtenbuch früherer Fahrten. Viele Richtungen wurden in manchen Feldern nie gefahren, und trotzdem muss seine Rechnung für sie eine Zahl annehmen.
+
+Setzt er dafür etwas Günstiges an, zieht es ihn ins Unbekannte, und er verspricht sich mehr, als er bekommt. Setzt er das Schlechteste an, was möglich ist, bleibt meist nur ein kleiner Rest: Wenn der Roboter rutschen kann, wählt er auch aus den bekannten Richtungen gern die, die im Buch zufällig gut aussehen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/was-im-protokoll-fehlt-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption(
     "Teil der Reihe „Offline-Reinforcement-Learning“: "
     + " · ".join(f"[{titel}]({GITHUB}{repo})" for titel, repo in GESCHWISTER)
@@ -222,6 +235,26 @@ with st.expander("Fachteil: Ersatz-MDP, Gleichstände, Belohnungen, Maximum, abg
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/was-im-protokoll-fehlt-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Fahrtprotokolle aus Übergängen (Zelle, Richtung, Belohnung, nächste Zelle) und ein Startwert für nie Gefahrenes. Gesucht ist eine Politik, also je Zelle eine Richtung, und wie weit ihre eigene Schätzung am Start von ihrem wahren Wert abweicht.
+
+| Symbol | Bedeutung |
+|---|---|
+| $s$, $a$ | Zelle, Richtung |
+| $n(s,a)$ | Zahl der Belege im Protokoll |
+| $\hat P$, $\hat R$ | gezählte Anteile der Folgezellen und mittlere Belohnung |
+| $q_0$ | Startwert für Unbelegtes |
+| $\tau$ | Mindestzahl Belege je Paar |
+| $\gamma$ | Abzinsung, hier 0,99 |
+| $\pi$ | gelernte Politik |
+| $V$ | wahrer Wert einer Politik |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/was-im-protokoll-fehlt-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown("Lesehilfe: Aus dem Protokoll werden Häufigkeiten; nie gefahrene Paare behalten den Startwert und gehen so in das Maximum der Nachfolgezelle ein.")
     st.latex(r"Q_{k+1}(s,a) = \begin{cases} \hat R(s,a) + \gamma \sum_{s'} \hat P(s' \mid s,a)\, \max_{a'} Q_k(s',a') & n(s,a) \ge \tau \\ q_0 & n(s,a) < \tau \end{cases}")
     st.latex(r"\text{Überschätzung} = \max_a Q(s_0,a) - V^{\pi}(s_0), \qquad \text{gap} = \frac{V^*(s_0) - V^{\pi}(s_0)}{V^*(s_0) - V^{\text{Zufall}}(s_0)}")

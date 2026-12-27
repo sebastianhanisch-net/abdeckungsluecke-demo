@@ -36,6 +36,7 @@ Mit Schrittkosten, *p* = 0,1, nach k Iterationen (Mittel ± Standardfehler):
 
 * Im Mittel wächst die Überschätzung **nicht mit jeder Iteration weiter**: sie bleibt beschränkt und sättigt. Ab k = 50 ändern sich die drei Mittel um weniger als 0,5.
 * Beim Startwert −100 fällt das Mittel erst (−24,54 bei k = 10, tiefster Stand −67,39 bei k = 13) und steigt dann (+1,41 bei k = 20) auf +3,22. Dieses Tal gibt es auch bei den anderen Rutschwerten; tiefster Stand: −30,00 (*p* = 0), −67,39 (*p* = 0,1), −68,88 (*p* = 0,2), jeweils bei k = 13 (jedes k gerechnet).
+* Die Ursache des Tals: Start und Ziel liegen mindestens 14 Schritte auseinander, und jede Iteration trägt die Nachricht vom Ziel höchstens eine Zelle weiter. Bis k = 13 steht der höchste Q-Wert am Start deshalb noch bei −100, während die daraus gelesene Politik im Mittel besser wird; die Überschätzung sinkt also.
 * Bis k = 10 steht der höchste Q-Wert am Start in allen 1 680 Sätzen noch bei −100, und die daraus gelesene Politik ist da erst in 1 167 von 1 680 Sätzen besser als −100 (wahrer Wert bei k = 10; im Mittel −75,46).
 * **Einzelne Sätze** können sich anders verhalten als das Mittel: von k = 20 nach k = 50 wachsen um mehr als 0,05: 0 Sätze (Startwert +10), 374 (0), 1 409 (−100) von 1 680.
 * Ursache (Rechnung): Die Iteration im Zählmodell ist eine Kontraktion und läuft in den Fixpunkt eines Ersatz-MDP, in dem jedes nie gefahrene Paar sofort endet und den Startwert einbringt (Fujimoto, Meger, Precup 2019, Satz 1).
@@ -112,11 +113,11 @@ Und zum Maximum verrauschter Schätzungen: zwei Richtungen sind wirklich 1/2 wer
 ## Quellen
 
 * Fujimoto, Meger, Precup (2019), Off-Policy Deep Reinforcement Learning without Exploration (in Teilen gelesen: Satz 1 zum Ersatz-MDP, beschränktes Q-Learning). Satz 1 sagt, dass Q-Learning auf dem Protokoll gegen die optimale Q-Funktion dieses Modells konvergiert; die Iteration hier hat denselben Fixpunkt.
-* Hasselt (2010), Double Q-learning (nur Kurzfassung gelesen: Maximum verrauschter Schätzungen ist nach oben verzerrt).
+* Hasselt (2010), Double Q-learning (in Teilen gelesen: Kurzfassung, Anfang von Abschnitt 2 und Schluss: das Maximum verrauschter Schätzungen ist als Schätzwert des größten Erwartungswerts nach oben verzerrt).
 
 ## Verifikation
 
-Die Suite hat 187 Tests (`pytest --collect-only -q tests`), lokal alle bestanden auf Windows mit Python 3.14. Die CI führt alle Tests, auch die langsamen (`slow`), unter Linux mit Python 3.12 aus.
+Die Suite hat 188 Tests (`pytest --collect-only -q tests`), lokal alle bestanden auf Windows mit Python 3.14. Die CI führt alle Tests, auch die langsamen (`slow`), unter Linux mit Python 3.12 aus.
 
 * **Orakel** (`tests/test_adl_orakel.py`): Batch-Q gegen ein Ersatz-MDP, das aus den Rohübergängen von Hand gebaut und mit eigener Wertiteration gelöst wird; Batch-Q im wahren Modell gegen die exakten Werte; harter Ausschluss gegen Startwert −100; Umrechnung der Belohnungen; die Mini-Instanz in Brüchen.
 * **Eigenschaften** (`tests/test_adl_eigenschaften.py`): Monotonie im Startwert, Kontraktion um γ, keine Überschätzung bei unterer Schranke ohne Rutschen, ein Merkmal je Paar ist Batch-Q mit Startwert 0.

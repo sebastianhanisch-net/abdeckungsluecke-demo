@@ -229,7 +229,7 @@ with st.expander("Fachteil: Ersatz-MDP, Gleichstände, Belohnungen, Maximum, abg
         f"τ = 1 aber nur in {vergleich['tau1'][0]} besser (schlechter in {vergleich['tau1'][2]}). Den wahren gap hat man im Betrieb nicht; ob eine Schätzung aus den Daten ihn ersetzen kann, ist hier nicht gemessen. Wie das "
         f"beste τ mit der Datenmenge läuft, lässt sich nicht sagen: nur in {eindeutig} von 28 Fällen ist es von jedem anderen klar getrennt.\n\n"
         "**Literatur.** Fujimoto, Meger, Precup (2019), Off-Policy Deep Reinforcement Learning without Exploration (in Teilen gelesen: Satz 1 und das "
-        "beschränkte Q-Learning). Hasselt (2010), Double Q-learning (nur Kurzfassung).\n\n"
+        "beschränkte Q-Learning). Hasselt (2010), Double Q-learning (in Teilen gelesen: Kurzfassung, Anfang von Abschnitt 2, Schluss).\n\n"
         "**Nicht verwechseln mit:** *Off-Policy* bei Q-Learning (der Agent fährt selbst und lernt nebenbei über eine andere Politik) oder einer "
         "Off-Policy-Bewertung. Hier wird gar nicht mehr gefahren: alles kommt aus einem festen Protokoll."
     )

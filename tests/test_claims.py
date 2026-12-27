@@ -63,6 +63,22 @@ def test_tal_und_einzelne_saetze(tabelle):
     _steht("0 Sätze (Startwert +10), 374 (0), 1 409 (−100) von 1 680")
 
 
+def test_tal_ursache_start_bleibt_bis_k_13_beim_rand():
+    """Start und Ziel liegen 14 Schritte auseinander: bis k = 13 kann die Zielbelohnung den Start nicht erreichen, ab k = 14 kann sie es (Stichprobe: 3 Labyrinthe, alle Datenarten)."""
+    hoeher = 0
+    for p in (0.0, 0.1, 0.2):
+        for lab in C.MESS[:3]:
+            inst = L.Inst(C.ZEILEN, lab, p)
+            seed = C.seed_mess(lab)
+            for art in C.ARTEN:
+                M = L.zaehlmodell(inst, L.kuerze(L.daten(inst, art, max(C.NS), seed), max(C.NS)))
+                snaps = L.fitted_q(inst, M, q0=-100.0, snaps={13, 14, 40})["snaps"]
+                assert L.startwert(inst, snaps[13]) == pytest.approx(-100.0, abs=1e-6)
+                hoeher += L.startwert(inst, snaps[14]) > -100.0 + 1e-6
+    assert hoeher > 0
+    _steht("Start und Ziel liegen mindestens 14 Schritte auseinander", "Bis k = 13 steht der höchste Q-Wert am Start deshalb noch bei −100")
+
+
 def test_kernaussage(tabelle):
     """„Nach genügend Iterationen entscheidet der Startwert“; unterwegs weit darunter (Pessimist) oder darüber (Optimist)."""
     app = (Path(__file__).resolve().parent.parent / "app.py").read_text(encoding="utf-8")
